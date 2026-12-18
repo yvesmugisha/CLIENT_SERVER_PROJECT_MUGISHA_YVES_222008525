@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a0a0a;
+  --color-charcoal: #1c1c1c;
+  --color-gold: #c9a24b;
+  --color-gold-light: #e6cb82;
+  --color-gold-deep: #8a6a1f;
+  --color-smoke: #f2f0eb;
+}
+
+@theme inline {
+  --font-sans: var(--font-instrument);
+  --font-display: var(--font-bricolage);
+}
+
+body {
+  background: #ffffff;
+  color: #0a0a0a;
+}
+
+/* Keyboard focus: black on white areas, light gold on dark areas */
+:focus-visible {
+  outline: 3px solid #0a0a0a;
+  outline-offset: 2px;
+}
+.dark-surface :focus-visible {
+  outline-color: #e6cb82;
+}
+
+/* Hero background: a slow zoom and drift on the photo.
+   Change 28s to make it faster or slower. */
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.16) translate3d(-1.5%, -1%, 0);
+  }
+}
+.hero-zoom {
+  animation: hero-zoom 28s ease-in-out infinite alternate;
+  transform-origin: 60% 50%;
+  will-change: transform;
+}
+
+/* Hero text: appears one line after another when the page loads */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-rise {
+  opacity: 0;
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+/* People who ask their device for less motion get a still page */
+@media (prefers-reduced-motion: reduce) {
+  .hero-zoom {
+    animation: none;
+  }
+  .hero-rise {
+    animation: none;
+    opacity: 1;
+  }
+  .animate-pulse {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
