@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -9,7 +9,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { supabase } from "@/lib/supabase";
 import { SITE } from "@/lib/site";
 
-export default function Navbar() {
+function NavbarContent() {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -66,8 +66,11 @@ export default function Navbar() {
       const current = sections
         .filter((section) => {
           const rect = section.getBoundingClientRect();
-          return rect.top <= window.innerHeight * 0.5 &&
-            rect.bottom > window.innerHeight * 0.2;
+
+          return (
+            rect.top <= window.innerHeight * 0.5 &&
+            rect.bottom > window.innerHeight * 0.2
+          );
         })
         .sort(
           (a, b) =>
@@ -214,5 +217,17 @@ export default function Navbar() {
         </div>
       </nav>
     </header>
+  );
+}
+
+export default function Navbar() {
+  return (
+    <Suspense
+      fallback={
+        <header className="sticky top-0 z-50 min-h-[88px] w-full bg-[#222222]" />
+      }
+    >
+      <NavbarContent />
+    </Suspense>
   );
 }
