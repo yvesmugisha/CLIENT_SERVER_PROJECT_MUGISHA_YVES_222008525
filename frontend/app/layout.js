@@ -1,4 +1,4 @@
-
+import { Suspense } from "react";
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -29,7 +29,10 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-screen font-sans antialiased">
         <AuthProvider>
-          <Navbar />
+          <Suspense fallback={null}>
+            <Navbar />
+          </Suspense>
+
           <main>{children}</main>
         </AuthProvider>
       </body>
